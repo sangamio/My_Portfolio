@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sangam Kumar Shah | Portfolio</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="profile.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <header class="site-header">
+        <a class="brand" href="#home">SANGAM<span>.</span></a>
+
+        <button class="menu-toggle" aria-label="Open navigation" aria-controls="navigation" aria-expanded="false">
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav id="navigation">
+            <a href="#home" class="active">Home</a>
+            <a href="#about">About</a>
+            <a href="#work">Projects</a>
+            <a href="#skills">Skills</a>
+            <a href="#education">Education</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <a href="#contact" class="nav-cta">Let's Connect</a>
+    </header>
+
+    <main id="main">
+
+        <section id="home" class="hero">
+
+            <canvas id="stars"></canvas>
+            <div class="hero-glow"></div>
+
+            <div class="hero-inner">
+
+                <div class="hero-copy">
+
+                    <div class="hero-intro">Hello, I'm</div>
+
+                    <h1 id="hero-name">
+                        Sangam<br>Kumar Shah
+                    </h1>
+
+                    <h2 id="hero-role">Full Stack Python Developer</h2>
+
+                    <p id="hero-description">
+                        Building modern web applications
+                        with Python and innovative technologies.
+                    </p>
+
+                    <div class="typing-line">
+                        <b>&gt;_</b>
+                        <span id="typed"></span>
+                        <span class="caret"></span>
+                    </div>
+
+                    <div class="hero-actions">
+                        <a href="#work" class="button primary">
+                            Explore Projects
+                        </a>
+
+                        <a id="hero-github" href="https://github.com/sangamio" class="button ghost">
+                            GitHub
+                        </a>
+                    </div>
+                </div>
+
+                <div class="scene" id="scene">
+
+                    <div class="scene-grid"></div>
+                    <div class="scene-light"></div>
+                    <div class="orbit orbit-one"></div>
+                    <div class="orbit orbit-two"></div>
+
+                    <div class="rig" id="rig">
+
+                        <div class="float-card float-code">
+                            &lt;/&gt;
+                        </div>
+
+                        <div class="float-card float-terminal">
+                            &gt;_
+                        </div>
+
+                        <div class="laptop-platform"></div>
+
+                        <div class="laptop">
+
+                            <div class="screen">
+
+                                <div class="screen-bar">
+                                    <div class="window-dots">
+                                        <i></i><i></i><i></i>
+                                    </div>
+                                    <span>main.py</span>
+                                </div>
+
+                                <div class="screen-content">
+
+                                    <aside class="editor-sidebar">
+                                        <span>EXPLORER</span>
+                                        <b>portfolio</b>
+                                        <small>assets</small>
+                                        <small>main.py</small>
+                                    </aside>
+
+                                    <div class="editor-code">
+                                        <div class="file-tab">main.py</div>
+                                        <div><span>1</span><code>class Developer:</code></div>
+                                        <div><span>2</span><code>&nbsp; def build(self):</code></div>
+                                        <div><span>3</span><code>&nbsp; &nbsp; stack = [</code></div>
+                                        <div><span>4</span><code>&nbsp; &nbsp; "Python",</code></div>
+                                        <div><span>5</span><code>&nbsp; &nbsp; "Django",</code></div>
+                                        <div><span>6</span><code>&nbsp; &nbsp; "React"]</code></div>
+                                        <div><span>7</span><code>&nbsp; &nbsp; return stack</code></div>
+                                    </div>
+
+                                    <div class="py-mark">
+                                        <span>Py</span>
+                                    </div>
+
+                                </div>
+
+                                <div class="screen-footer">
+                                    <span>Python</span>
+                                    <span>Ready</span>
+                                </div>
+                            </div>
+
+                            <div class="keyboard">
+                                <div class="keys"></div>
+                                <div class="trackpad"></div>
+                            </div>
+
+                            <div class="laptop-edge"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="section">
+            <h2>About <span>Me</span></h2>
+            <p id="about-text"></p>
+        </section>
+
+        <section id="work" class="section">
+            <h2>My <span>Projects</span></h2>
+            <div class="project-grid" id="project-grid"></div>
+        </section>
+
+        <section id="skills" class="section">
+            <h2>Technical <span>Skills</span></h2>
+
+            <div class="skills-layout">
+                <div class="skills-visual">
+                    <canvas id="skill-orbit"></canvas>
+                </div>
+
+                <div class="skills-grid" id="skills-grid"></div>
+            </div>
+        </section>
+
+        <section id="education" class="section">
+            <h2>My <span>Education</span></h2>
+            <div id="education-list" class="timeline"></div>
+        </section>
+
+        <section id="profiles" class="section">
+            <h2>Coding <span>Profiles</span></h2>
+            <div id="profile-links" class="profile-links"></div>
+        </section>
+
+        <section id="contact" class="section">
+            <h2>Let's <span>Connect</span></h2>
+            <div id="contact-links"></div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p id="copyright">© Sangam Kumar Shah</p>
+    </footer>
+
+</body>
+</html>
