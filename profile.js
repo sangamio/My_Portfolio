@@ -18,7 +18,40 @@ const profile = {
         "Tools": ["Git", "GitHub", "VS Code"]
     },
 
-    projects: [],
+    projects: [
+    {
+        title: "ProctorIQ – AI-Powered Examination & Intelligent Proctoring System",
+
+        description: "An AI-powered examination platform featuring automated question generation, real-time face detection, camera monitoring, tab-switch detection, periodic screen captures, student performance analytics and an admin dashboard.",
+
+        technologies: [
+            "HTML", "CSS", "JavaScript", "Bootstrap",
+            "Python", "Django", "MySQL",
+            "Groq API", "MediaPipe", "Railway",
+            "Git", "GitHub"
+        ],
+
+        github: "https://github.com/sangamio/ProctorIQ",
+
+        live: "https://proctoriq-production.up.railway.app",
+
+        image: "assets/ProctorIQ.png"
+    },
+
+    {
+        title: "Interview Buddy – AI-Powered Interview Preparation Platform",
+
+        description: "An AI-powered technical interview preparation platform featuring mock interviews, company-specific questions, instant feedback, resume upload, resume builder, career roadmaps and performance tracking.",
+
+        technologies: [
+            "HTML", "JavaScript", "Tailwind CSS", "Vercel"
+        ],
+
+        live: "https://interview-buddy-dj69.vercel.app/",
+
+        image: "assets/InterviewBuddy.png"
+    }
+],
 
     education: [
         {

@@ -30,51 +30,55 @@ Object.entries(profile.skills).forEach(([category, skills]) => {
 
 // ================= PROJECTS =================
 
+// ================= 03. PROJECTS =================
+
 const projectGrid = document.getElementById("project-grid");
 
 if (profile.projects.length === 0) {
-    const message = document.createElement("div");
-    message.className = "empty-state";
-    message.textContent = "Projects will be added soon.";
-    projectGrid.appendChild(message);
+    projectGrid.innerHTML = `
+        <div class="empty-state">
+            Projects will be added soon.
+        </div>
+    `;
 }
 
 profile.projects.forEach(project => {
+
     const card = document.createElement("div");
     card.className = "project-card";
 
-    const title = document.createElement("h3");
-    title.textContent = project.title;
+    card.innerHTML = `
+        <img src="${project.image}" alt="${project.title}">
 
-    const description = document.createElement("p");
-    description.textContent = project.description;
+        <h3>${project.title}</h3>
 
-    card.append(title, description);
+        <p>${project.description}</p>
 
-    if (project.github) {
-        const github = document.createElement("a");
-        github.className = "button ghost";
-        github.href = project.github;
-        github.textContent = "GitHub";
-        github.target = "_blank";
-        github.rel = "noopener noreferrer";
-        card.appendChild(github);
-    }
+        <div class="tags">
+            ${project.technologies.map(tech =>
+                `<span class="tag">${tech}</span>`
+            ).join("")}
+        </div>
 
-    if (project.demo) {
-        const demo = document.createElement("a");
-        demo.className = "button primary";
-        demo.href = project.demo;
-        demo.textContent = "Live Demo";
-        demo.target = "_blank";
-        demo.rel = "noopener noreferrer";
-        card.appendChild(demo);
-    }
+        <div class="hero-actions">
+            ${project.github ? `
+                <a href="${project.github}" 
+                   class="button ghost"
+                   target="_blank"
+                   rel="noopener noreferrer">GitHub</a>
+            ` : ""}
+
+            ${project.live ? `
+                <a href="${project.live}"
+                   class="button primary"
+                   target="_blank"
+                   rel="noopener noreferrer">Live Demo</a>
+            ` : ""}
+        </div>
+    `;
 
     projectGrid.appendChild(card);
 });
-
-
 // ================= EDUCATION =================
 
 const educationList = document.getElementById("education-list");
