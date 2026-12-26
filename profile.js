@@ -3,7 +3,7 @@ const profile = {
     name: "Sangam Kumar Shah",
     role: "Full Stack Python Developer",
 
-    about: "I am a Full Stack Python Developer passionate about building modern web applications and exploring Generative AI.",
+   about: "I am a Full Stack Python Developer with a background in Computer Science and Engineering. My technical skills include Python, Django, Flask, React.js, SQL and NoSQL databases. I enjoy building scalable web applications, solving programming challenges and exploring Generative AI to develop intelligent software solutions.",
 
     github: "https://github.com/sangamio",
     linkedin: "",
