@@ -28,8 +28,6 @@ Object.entries(profile.skills).forEach(([category, skills]) => {
 });
 
 
-// ================= PROJECTS =================
-
 // ================= 03. PROJECTS =================
 
 const projectGrid = document.getElementById("project-grid");
@@ -79,24 +77,62 @@ profile.projects.forEach(project => {
 
     projectGrid.appendChild(card);
 });
-// ================= EDUCATION =================
+
+
+
+// ================= EXPERIENCE =================
+
+const experienceList = document.getElementById("experience-list");
+
+profile.experience.forEach(item => {
+
+    const card = document.createElement("div");
+    card.className = "experience-card";
+
+    card.innerHTML = `
+        <div class="experience-top">
+            <h3>${item.role}</h3>
+            <span class="experience-duration">${item.duration}</span>
+        </div>
+
+        <h4>${item.company} | Internship</h4>
+
+        <p>${item.description}</p>
+
+        <div class="tags">
+            ${item.technologies.map(tech =>
+                `<span class="tag">${tech}</span>`
+            ).join("")}
+        </div>
+    `;
+
+    experienceList.appendChild(card);
+});
+
+// ================= 05. EDUCATION =================
 
 const educationList = document.getElementById("education-list");
 
 profile.education.forEach(education => {
+
     const card = document.createElement("div");
     card.className = "education-card";
 
-    const degree = document.createElement("h3");
-    degree.textContent = education.degree;
+    card.innerHTML = `
+        <div class="education-top">
+            <span class="education-icon">🎓</span>
+            <span class="education-date">${education.year}</span>
+        </div>
 
-    const college = document.createElement("p");
-    college.textContent = education.college;
+        <h3>${education.college}</h3>
+        <p>${education.degree}</p>
 
-    const year = document.createElement("p");
-    year.textContent = education.year;
+        <div class="education-meta">
+            <span>Academic Result</span>
+            <strong class="education-grade">${education.grade}</strong>
+        </div>
+    `;
 
-    card.append(degree, college, year);
     educationList.appendChild(card);
 });
 
@@ -324,7 +360,7 @@ function animateStars(time = 0) {
             Math.PI * 2
         );
 
-        starsCtx.fillStyle = `rgba(32, 226, 250, ${opacity})`;
+        starsCtx.fillStyle = `rgba(70, 214, 168, ${opacity})`;
         starsCtx.fill();
     });
 
@@ -338,82 +374,215 @@ animateStars();
 
 // ================= 3D SKILLS ORBIT =================
 
+// ================= 04.1 TECH SOLAR SYSTEM =================
+
 const orbitCanvas = document.getElementById("skill-orbit");
 const orbitCtx = orbitCanvas.getContext("2d");
 
-function resizeOrbit() {
-    orbitCanvas.width = orbitCanvas.clientWidth;
-    orbitCanvas.height = orbitCanvas.clientHeight;
-}
+const planets = [
+    { name: "Django", orbit: 120, size: 12, color: "#36d399", dark: "#064e3b", speed: 0.45, phase: 0 },
 
-resizeOrbit();
+    { name: "Flask", orbit: 120, size: 12, color: "#d0d8df", dark: "#374151", speed: 0.45, phase: 2.09 },
 
-window.addEventListener("resize", resizeOrbit);
+    { name: "React", orbit: 120, size: 15, color: "#61dafb", dark: "#123b91", speed: 0.45, phase: 4.19 },
 
-const orbitSkills = [
-    "Python", "Django", "Flask",
-    "React", "SQL", "NoSQL",
-    "GenAI", "JavaScript"
+    { name: "JavaScript", orbit: 240, size: 13, color: "#f7df1e", dark: "#92600b", speed: 0.22, phase: 0 },
+
+    { name: "SQL", orbit: 240, size: 16, color: "#e2bb80", dark: "#805331", speed: 0.22, phase: 1.57 },
+
+    { name: "NoSQL", orbit: 240, size: 13, color: "#a78bfa", dark: "#4338ca", speed: 0.22, phase: 3.14 },
+
+    { name: "GenAI", orbit: 240, size: 15, color: "#22d3ee", dark: "#164e63", speed: 0.22, phase: 4.71 }
 ];
 
-let rotation = 0;
+const spaceStars = Array.from({ length: 130 }, () => ({
+    x: Math.random(),
+    y: Math.random(),
+    size: Math.random() * 1.4,
+    opacity: Math.random() * 0.7 + 0.2
+}));
 
-function animateOrbit() {
-    orbitCtx.clearRect(
-        0, 0, orbitCanvas.width, orbitCanvas.height
+function drawSphere(x, y, radius, light, dark) {
+    const gradient = orbitCtx.createRadialGradient(
+        x - radius * 0.35,
+        y - radius * 0.4,
+        1,
+        x, y, radius
     );
 
-    const cx = orbitCanvas.width / 2;
-    const cy = orbitCanvas.height / 2;
+    gradient.addColorStop(0, light);
+    gradient.addColorStop(0.5, light);
+    gradient.addColorStop(1, dark);
 
-    const radius =
-        Math.min(orbitCanvas.width, orbitCanvas.height) * 0.32;
-
-    if (!reducedMotion) rotation += 0.006;
+    orbitCtx.save();
+    orbitCtx.shadowColor = light;
+    orbitCtx.shadowBlur = 12;
 
     orbitCtx.beginPath();
-    orbitCtx.arc(cx, cy, radius * 0.85, 0, Math.PI * 2);
-    orbitCtx.strokeStyle = "rgba(32,226,250,0.25)";
-    orbitCtx.stroke();
+    orbitCtx.arc(x, y, radius, 0, Math.PI * 2);
+    orbitCtx.fillStyle = gradient;
+    orbitCtx.fill();
 
-    orbitSkills.forEach((skill, index) => {
-        const angle =
-            rotation + index * Math.PI * 2 / orbitSkills.length;
+    orbitCtx.restore();
+}
 
-        const depth = (Math.sin(angle) + 1) / 2;
+function resizeOrbit() {
+    const dpr = window.devicePixelRatio || 1;
 
-        const x = cx + Math.cos(angle) * radius;
-        const y = cy + Math.sin(angle) * radius * 0.65;
+    orbitCanvas.width = orbitCanvas.clientWidth * dpr;
+    orbitCanvas.height = orbitCanvas.clientHeight * dpr;
 
-        const size = 24 + depth * 12;
+    drawSolarSystem(0);
+}
 
+function drawSolarSystem(time = 0) {
+    const w = orbitCanvas.width;
+    const h = orbitCanvas.height;
+
+    orbitCtx.setTransform(1, 0, 0, 1, 0, 0);
+    orbitCtx.clearRect(0, 0, w, h);
+
+    const scale = Math.min(w / 640, h / 400);
+    const t = reducedMotion ? 0 : time * 0.001;
+    const tilt = -0.22;
+
+    orbitCtx.translate(w / 2, h / 2);
+    orbitCtx.scale(scale, scale);
+
+    // Stars
+
+    spaceStars.forEach(star => {
         orbitCtx.beginPath();
-        orbitCtx.arc(x, y, size, 0, Math.PI * 2);
 
-        orbitCtx.fillStyle = "#10304d";
+        orbitCtx.arc(
+            (star.x - 0.5) * w / scale,
+            (star.y - 0.5) * h / scale,
+            star.size,
+            0,
+            Math.PI * 2
+        );
+
+        orbitCtx.fillStyle =
+            `rgba(220, 240, 255, ${star.opacity})`;
+
         orbitCtx.fill();
-
-        orbitCtx.strokeStyle = "#20e2fa";
-        orbitCtx.stroke();
-
-        orbitCtx.fillStyle = "#ffffff";
-        orbitCtx.font = "bold 11px Inter, sans-serif";
-        orbitCtx.textAlign = "center";
-        orbitCtx.textBaseline = "middle";
-        orbitCtx.fillText(skill, x, y);
     });
 
-    orbitCtx.fillStyle = "#20e2fa";
-    orbitCtx.font = "bold 19px Outfit, sans-serif";
-    orbitCtx.fillText("TECH STACK", cx, cy);
+    // Planet orbits
+
+[120, 240].forEach(radius => {
+    orbitCtx.beginPath();
+
+    orbitCtx.ellipse(
+        0, 0,
+        radius,
+        radius * 0.48,
+        tilt,
+        0,
+        Math.PI * 2
+    );
+
+    orbitCtx.strokeStyle = "rgba(100,180,255,0.12)";
+    orbitCtx.lineWidth = 1;
+    orbitCtx.stroke();
+});
+    // Sun glow
+
+    const glow = orbitCtx.createRadialGradient(
+        0, 0, 15, 0, 0, 75
+    );
+
+    glow.addColorStop(0, "#ffbb0066");
+    glow.addColorStop(1, "transparent");
+
+    orbitCtx.fillStyle = glow;
+    orbitCtx.fillRect(-75, -75, 150, 150);
+
+    // Python Sun
+
+    drawSphere(0, 0, 30, "#ffdf70", "#ff7300");
+
+    orbitCtx.fillStyle = "#231500";
+    orbitCtx.font = "bold 14px Outfit, sans-serif";
+    orbitCtx.textAlign = "center";
+    orbitCtx.textBaseline = "middle";
+    orbitCtx.fillText("Python", 0, 0);
+
+    // Rotating planets
+
+    planets.forEach((planet, index) => {
+
+        const angle = t * planet.speed + planet.phase;
+
+        const ox = Math.cos(angle) * planet.orbit;
+        const oy = Math.sin(angle) * planet.orbit * 0.48;
+
+        const x = ox * Math.cos(tilt) - oy * Math.sin(tilt);
+        const y = ox * Math.sin(tilt) + oy * Math.cos(tilt);
+
+        // Saturn-style ring
+
+        if (planet.name === "SQL") {
+            orbitCtx.beginPath();
+
+            orbitCtx.ellipse(
+                x, y, 27, 9, -0.35,
+                0, Math.PI * 2
+            );
+
+            orbitCtx.strokeStyle = "#ddb98a";
+            orbitCtx.lineWidth = 3;
+            orbitCtx.stroke();
+        }
+
+        drawSphere(
+            x, y,
+            planet.size,
+            planet.color,
+            planet.dark
+        );
+
+        // Moon around React
+
+        if (planet.name === "React") {
+            const moonX = x + Math.cos(t * 2) * 25;
+            const moonY = y + Math.sin(t * 2) * 14;
+
+            drawSphere(
+                moonX, moonY, 4,
+                "#e2e8f0", "#64748b"
+            );
+        }
+
+        // Technology name
+
+        orbitCtx.font = "bold 12px Inter, sans-serif";
+        orbitCtx.fillStyle = "#ffffff";
+        orbitCtx.textAlign = "center";
+
+        orbitCtx.fillText(
+            planet.name,
+            x,
+            y + planet.size + 12
+        );
+    });
+}
+
+function animateOrbit(time) {
+    drawSolarSystem(time);
 
     if (!reducedMotion) {
         requestAnimationFrame(animateOrbit);
     }
 }
 
-animateOrbit();
+resizeOrbit();
 
+window.addEventListener("resize", resizeOrbit);
+
+if (!reducedMotion) {
+    requestAnimationFrame(animateOrbit);
+}
 
 // ================= FOOTER =================
 

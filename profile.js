@@ -3,11 +3,13 @@ const profile = {
     name: "Sangam Kumar Shah",
     role: "Full Stack Python Developer",
 
-   about: "I am a Full Stack Python Developer with a background in Computer Science and Engineering. My technical skills include Python, Django, Flask, React.js, SQL and NoSQL databases. I enjoy building scalable web applications, solving programming challenges and exploring Generative AI to develop intelligent software solutions.",
+   about: `I am a Full Stack Python Developer with a background in Computer Science and Engineering. I specialize in developing responsive web applications using Python, Django, Flask, React.js and database technologies.
+
+     My focus is on building intelligent software solutions, integrating Generative AI into real-world applications, and continuously improving my problem-solving and software development skills.`,
 
     github: "https://github.com/sangamio",
-    linkedin: "",
-    email: "",
+    linkedin: "https://www.linkedin.com/in/shahusangam/",
+    email: "sangamshahu123@gmail.com",
 
     skills: {
         "Programming": ["Python"],
@@ -53,13 +55,35 @@ const profile = {
     }
 ],
 
+
+
+experience: [
+    {
+        role: "Python Developer Intern",
+        company: "InternPe",
+        duration: "6 Months",
+
+        description: "Completed a six-month Python development internship focused on practical programming tasks, problem-solving, debugging and strengthening object-oriented programming skills.",
+
+        technologies: [
+            "Python", "OOP", "Problem Solving", "Debugging"
+        ]
+    }
+],
     education: [
-        {
-            degree: "B.Tech (Computer Science & Engineering)",
-            college: "",
-            year: "2026"
-        }
-    ],
+    {
+        college: "Sagar Institute of Research & Technology, Bhopal",
+        degree: "B.Tech in Computer Science and Engineering (CSE)",
+        year: "Sept 2022 – Jun 2026",
+        grade: "7.2 CGPA"
+    },
+    {
+        college: "Govt. Excellence H. S. School, Waidhan",
+        degree: "Class 12 | MP Board",
+        year: "",
+        grade: "72.2%"
+    }
+],
 
     profiles: [
         {
