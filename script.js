@@ -1,193 +1,69 @@
-
-
-// ================= PROFILE DATA =================
-
-document.getElementById("about-text").textContent = profile.about;
-
-const skillsGrid = document.getElementById("skills-grid");
-
-Object.entries(profile.skills).forEach(([category, skills]) => {
-    const card = document.createElement("div");
-    card.className = "skill-card";
-
-    const heading = document.createElement("h3");
-    heading.textContent = category;
-
-    const tags = document.createElement("div");
-    tags.className = "tags";
-
-    skills.forEach(skill => {
-        const tag = document.createElement("span");
-        tag.className = "tag";
-        tag.textContent = skill;
-        tags.appendChild(tag);
-    });
-
-    card.append(heading, tags);
-    skillsGrid.appendChild(card);
-});
-
-
-// ================= 03. PROJECTS =================
-
-const projectGrid = document.getElementById("project-grid");
-
-if (profile.projects.length === 0) {
-    projectGrid.innerHTML = `
-        <div class="empty-state">
-            Projects will be added soon.
-        </div>
-    `;
-}
-
-profile.projects.forEach(project => {
-
-    const card = document.createElement("div");
-    card.className = "project-card";
-
-    card.innerHTML = `
-        <img src="${project.image}" alt="${project.title}">
-
-        <h3>${project.title}</h3>
-
-        <p>${project.description}</p>
-
-        <div class="tags">
-            ${project.technologies.map(tech =>
-                `<span class="tag">${tech}</span>`
-            ).join("")}
-        </div>
-
-        <div class="hero-actions">
-            ${project.github ? `
-                <a href="${project.github}" 
-                   class="button ghost"
-                   target="_blank"
-                   rel="noopener noreferrer">GitHub</a>
-            ` : ""}
-
-            ${project.live ? `
-                <a href="${project.live}"
-                   class="button primary"
-                   target="_blank"
-                   rel="noopener noreferrer">Live Demo</a>
-            ` : ""}
-        </div>
-    `;
-
-    projectGrid.appendChild(card);
-});
-
-
-
-// ================= EXPERIENCE =================
-
-const experienceList = document.getElementById("experience-list");
-
-profile.experience.forEach(item => {
-
-    const card = document.createElement("div");
-    card.className = "experience-card";
-
-    card.innerHTML = `
-        <div class="experience-top">
-            <h3>${item.role}</h3>
-            <span class="experience-duration">${item.duration}</span>
-        </div>
-
-        <h4>${item.company} | Internship</h4>
-
-        <p>${item.description}</p>
-
-        <div class="tags">
-            ${item.technologies.map(tech =>
-                `<span class="tag">${tech}</span>`
-            ).join("")}
-        </div>
-    `;
-
-    experienceList.appendChild(card);
-});
-
-// ================= 05. EDUCATION =================
-
-const educationList = document.getElementById("education-list");
-
-profile.education.forEach(education => {
-
-    const card = document.createElement("div");
-    card.className = "education-card";
-
-    card.innerHTML = `
-        <div class="education-top">
-            <span class="education-icon">🎓</span>
-            <span class="education-date">${education.year}</span>
-        </div>
-
-        <h3>${education.college}</h3>
-        <p>${education.degree}</p>
-
-        <div class="education-meta">
-            <span>Academic Result</span>
-            <strong class="education-grade">${education.grade}</strong>
-        </div>
-    `;
-
-    educationList.appendChild(card);
-});
-
-
-// ================= CODING PROFILES =================
-
-const profileLinks = document.getElementById("profile-links");
-
-profile.profiles.forEach(item => {
-    const link = document.createElement("a");
-
-    link.className = "profile-link";
-    link.href = item.url;
-    link.textContent = item.name;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-
-    profileLinks.appendChild(link);
-});
-
-
-// ================= CONTACT =================
-
-const contactLinks = document.getElementById("contact-links");
-
-function addContact(name, url) {
-    if (!url) return;
-
-    const link = document.createElement("a");
-
-    link.href = url;
-    link.className = "button ghost";
-    link.textContent = name;
-    link.rel = "noopener noreferrer";
-
-    if (url.startsWith("https://")) {
-        link.target = "_blank";
-    }
-
-    contactLinks.appendChild(link);
-}
-
-addContact("GitHub", profile.github);
-addContact("LinkedIn", profile.linkedin);
-
-if (profile.email) {
-    addContact("Email", "mailto:" + profile.email);
-}
-
-
-// ================= TYPING ANIMATION =================
+// ================= 00. SETTINGS =================
 
 const reducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
 ).matches;
+
+const escapeHTML = (value = "") =>
+    String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+
+
+// ================= TECHNOLOGY LOGOS =================
+
+const techIcons = {
+    "Python": "devicon-python-plain colored",
+    "HTML": "devicon-html5-plain colored",
+    "CSS": "devicon-css3-plain colored",
+    "JavaScript": "devicon-javascript-plain colored",
+    "Bootstrap": "devicon-bootstrap-plain colored",
+    "React.js": "devicon-react-original colored",
+    "React": "devicon-react-original colored",
+    "Django": "devicon-django-plain",
+    "Flask": "devicon-flask-original",
+    "MySQL": "devicon-mysql-original colored",
+    "SQL": "bi bi-database",
+    "NoSQL": "bi bi-database-fill",
+    "GenAI": "bi bi-stars",
+    "Groq API": "bi bi-cpu",
+    "MediaPipe": "bi bi-camera-video",
+    "Git": "devicon-git-plain colored",
+    "GitHub": "bi bi-github",
+    "VS Code": "devicon-vscode-plain colored",
+    "Tailwind CSS": "devicon-tailwindcss-original colored",
+    "Railway": "bi bi-cloud",
+    "Vercel": "devicon-vercel-original",
+    "Docker": "devicon-docker-plain colored",
+    "Kubernetes": "devicon-kubernetes-plain colored",
+};
+
+function createTags(technologies = []) {
+    return technologies.map(tech => `
+        <span class="tag">
+            ${techIcons[tech] 
+                ? `<i class="${techIcons[tech]}" aria-hidden="true"></i>`
+                : ""}
+            ${escapeHTML(tech)}
+        </span>
+    `).join("");
+}
+
+
+// ================= 01. HOME =================
+
+document.getElementById("hero-name").textContent = profile.name;
+
+document.getElementById("hero-role").textContent = profile.role;
+
+document.getElementById("hero-github").href = profile.github;
+
+
+// ================= TYPING ANIMATION =================
 
 const words = [
     "Python Developer",
@@ -200,20 +76,26 @@ let charIndex = 0;
 let deleting = false;
 
 function typeEffect() {
+
     const word = words[wordIndex];
 
     document.getElementById("typed").textContent =
         word.substring(0, charIndex);
 
     if (!deleting && charIndex === word.length) {
+
         deleting = true;
+
         setTimeout(typeEffect, 1500);
         return;
     }
 
     if (deleting && charIndex === 0) {
+
         deleting = false;
+
         wordIndex = (wordIndex + 1) % words.length;
+
         setTimeout(typeEffect, 300);
         return;
     }
@@ -224,48 +106,373 @@ function typeEffect() {
 }
 
 if (reducedMotion) {
+
     document.getElementById("typed").textContent = words[0];
+
 } else {
+
     typeEffect();
 }
 
 
-// ================= MOBILE NAVIGATION =================
+// ================= 02. ABOUT =================
 
-const menu = document.querySelector(".menu-toggle");
-const navigation = document.getElementById("navigation");
+document.getElementById("about-text").textContent =
+    profile.about.trim();
 
-menu.addEventListener("click", () => {
-    const open = navigation.classList.toggle("open");
 
-    menu.setAttribute("aria-expanded", String(open));
+// ================= 03. SKILLS =================
+
+const categoryIcons = {
+    "Programming": "bi bi-code-slash",
+    "Frontend": "bi bi-window",
+    "Backend": "bi bi-server",
+    "Database": "bi bi-database",
+    "Artificial Intelligence": "bi bi-cpu",
+    "Tools": "bi bi-tools"
+};
+
+const skillsGrid = document.getElementById("skills-grid");
+
+Object.entries(profile.skills).forEach(([category, skills]) => {
+
+    const column = document.createElement("div");
+
+    column.className = "col";
+
+    column.innerHTML = `
+        <div class="card skill-card h-100">
+
+            <h3>
+                <i class="${categoryIcons[category] || "bi bi-code"}"></i>
+                ${escapeHTML(category)}
+            </h3>
+
+            <div class="tags">
+                ${createTags(skills)}
+            </div>
+
+        </div>
+    `;
+
+    skillsGrid.appendChild(column);
 });
 
-navigation.querySelectorAll("a").forEach(link => {
+
+// ================= 04. PROJECTS =================
+
+const projectGrid = document.getElementById("project-grid");
+
+if (profile.projects.length === 0) {
+
+    projectGrid.innerHTML = `
+        <div class="col">
+            <div class="card empty-state">
+                Projects will be added soon.
+            </div>
+        </div>
+    `;
+}
+
+profile.projects.forEach(project => {
+
+    const column = document.createElement("div");
+
+    column.className = "col";
+
+    column.innerHTML = `
+        <div class="card project-card h-100">
+
+            ${project.image ? `
+                <img src="${escapeHTML(project.image)}"
+                     alt="${escapeHTML(project.title)}"
+                     loading="lazy">
+            ` : ""}
+
+            <h3>${escapeHTML(project.title)}</h3>
+
+            <p>${escapeHTML(project.description)}</p>
+
+            <div class="tags">
+                ${createTags(project.technologies)}
+            </div>
+
+            <div class="d-flex flex-wrap gap-2 mt-auto">
+
+                ${project.github ? `
+                    <a href="${escapeHTML(project.github)}"
+                       class="btn btn-outline-mint"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        <i class="bi bi-github"></i>
+                        GitHub
+
+                    </a>
+                ` : ""}
+
+                ${project.live ? `
+                    <a href="${escapeHTML(project.live)}"
+                       class="btn btn-mint"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        Live Demo
+                        <i class="bi bi-box-arrow-up-right"></i>
+
+                    </a>
+                ` : ""}
+
+            </div>
+
+        </div>
+    `;
+
+    projectGrid.appendChild(column);
+});
+
+
+// ================= 05. EXPERIENCE =================
+
+const experienceList = document.getElementById("experience-list");
+
+profile.experience.forEach(item => {
+
+    const column = document.createElement("div");
+
+    column.className = "col-12";
+
+    column.innerHTML = `
+        <div class="card experience-card">
+
+            <div class="d-flex align-items-center
+                        justify-content-between flex-wrap gap-3">
+
+                <div class="d-flex align-items-center gap-3">
+
+                    <span class="section-icon">
+                        <i class="bi bi-briefcase"></i>
+                    </span>
+
+                    <h3>${escapeHTML(item.role)}</h3>
+
+                </div>
+
+                <span class="experience-duration">
+                    <i class="bi bi-calendar3"></i>
+                    ${escapeHTML(item.duration)}
+                </span>
+
+            </div>
+
+            <h4>${escapeHTML(item.company)} | Internship</h4>
+
+            <p>${escapeHTML(item.description)}</p>
+
+            <div class="tags">
+                ${createTags(item.technologies)}
+            </div>
+
+        </div>
+    `;
+
+    experienceList.appendChild(column);
+});
+
+
+// ================= 06. EDUCATION =================
+
+const educationList = document.getElementById("education-list");
+
+profile.education.forEach(education => {
+
+    const column = document.createElement("div");
+
+    column.className = "col";
+
+    column.innerHTML = `
+        <div class="card education-card h-100">
+
+            <div class="d-flex align-items-center
+                        justify-content-between flex-wrap gap-2">
+
+                <span class="section-icon">
+                    <i class="bi bi-mortarboard"></i>
+                </span>
+
+                ${education.year ? `
+                    <span class="education-date">
+                        ${escapeHTML(education.year)}
+                    </span>
+                ` : ""}
+
+            </div>
+
+            <h3>${escapeHTML(education.college)}</h3>
+
+            <p>${escapeHTML(education.degree)}</p>
+
+            <div class="education-meta d-flex
+                        justify-content-between
+                        align-items-center mt-auto">
+
+                <span>Academic Result</span>
+
+                <strong class="education-grade">
+                    ${escapeHTML(education.grade)}
+                </strong>
+
+            </div>
+
+        </div>
+    `;
+
+    educationList.appendChild(column);
+});
+
+
+// ================= 07. ACHIEVEMENTS =================
+
+// Achievement cards are defined in index.html.
+
+
+// ================= 08. CODING PROFILES =================
+
+const profileLinks = document.getElementById("profile-links");
+
+const codingIcons = {
+    "GitHub": "bi bi-github",
+    "LeetCode": "bi bi-code-square",
+    "HackerRank": "bi bi-terminal"
+};
+
+profile.profiles.forEach(item => {
+
+    const column = document.createElement("div");
+
+    column.className = "col";
+
+    column.innerHTML = `
+        <a class="card profile-link h-100"
+           href="${escapeHTML(item.url)}"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            <span class="section-icon">
+                <i class="${codingIcons[item.name] || "bi bi-code"}"></i>
+            </span>
+
+            ${escapeHTML(item.name)}
+
+            <i class="bi bi-arrow-up-right arrow"></i>
+
+        </a>
+    `;
+
+    profileLinks.appendChild(column);
+});
+
+
+// ================= 09. CONTACT =================
+
+const contactLinks = document.getElementById("contact-links");
+
+function addContact(name, url, icon) {
+
+    if (!url) return;
+
+    const link = document.createElement("a");
+
+    link.href = url;
+
+    link.className = "btn btn-outline-mint contact-link";
+
+    link.rel = "noopener noreferrer";
+
+    if (url.startsWith("https://")) {
+        link.target = "_blank";
+    }
+
+    link.innerHTML = `
+        <span class="contact-label">
+            <i class="${icon}"></i>
+            ${escapeHTML(name)}
+        </span>
+
+        <i class="bi bi-arrow-up-right"></i>
+    `;
+
+    contactLinks.appendChild(link);
+}
+
+addContact("GitHub", profile.github, "bi bi-github");
+
+addContact("LinkedIn", profile.linkedin, "bi bi-linkedin");
+
+if (profile.email) {
+
+    addContact(
+        "Email",
+        "mailto:" + profile.email,
+        "bi bi-envelope"
+    );
+}
+
+
+// ================= 10. NAVIGATION =================
+
+const navigation = document.getElementById("navigation");
+
+const navLinks = navigation.querySelectorAll(".nav-link");
+
+navLinks.forEach(link => {
+
     link.addEventListener("click", () => {
-        navigation.classList.remove("open");
-        menu.setAttribute("aria-expanded", "false");
+
+        if (window.bootstrap &&
+            navigation.classList.contains("show")) {
+
+            bootstrap.Collapse.getOrCreateInstance(
+                navigation,
+                { toggle: false }
+            ).hide();
+        }
     });
 });
 
-
-// ================= ACTIVE NAVIGATION =================
-
-const navLinks = document.querySelectorAll("nav a");
-
 function updateNavigation() {
+
     let activeLink = navLinks[0];
 
     navLinks.forEach(link => {
+
         const section = document.querySelector(link.hash);
 
-        if (section && section.getBoundingClientRect().top < 150) {
+        if (section &&
+            section.getBoundingClientRect().top < 150) {
+
             activeLink = link;
         }
     });
 
+    if (window.scrollY > 0 &&
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 5) {
+
+        activeLink = navLinks[navLinks.length - 1];
+    }
+
     navLinks.forEach(link => {
-        link.classList.toggle("active", link === activeLink);
+
+        const isActive = link === activeLink;
+
+        link.classList.toggle("active", isActive);
+
+        if (isActive) {
+            link.setAttribute("aria-current", "location");
+        } else {
+            link.removeAttribute("aria-current");
+        }
     });
 }
 
@@ -273,191 +480,243 @@ window.addEventListener("scroll", updateNavigation, {
     passive: true
 });
 
+window.addEventListener("resize", updateNavigation);
+
 updateNavigation();
 
 
-// ================= 3D LAPTOP =================
-
-const scene = document.getElementById("scene");
-const rig = document.getElementById("rig");
-
-if (!reducedMotion) {
-    scene.addEventListener("mousemove", event => {
-        const rect = scene.getBoundingClientRect();
-
-        const x = (event.clientX - rect.left) / rect.width - 0.5;
-        const y = (event.clientY - rect.top) / rect.height - 0.5;
-
-        rig.style.setProperty("--ry", `${-13 + x * 25}deg`);
-        rig.style.setProperty("--rx", `${3 - y * 20}deg`);
-    });
-
-    scene.addEventListener("mouseleave", () => {
-        rig.style.setProperty("--ry", "-13deg");
-        rig.style.setProperty("--rx", "3deg");
-    });
-}
-
-
-// ================= SCROLL ANIMATION =================
-
-const sections = document.querySelectorAll(".section");
+// ================= 11. SCROLL ANIMATION =================
 
 if (!reducedMotion && "IntersectionObserver" in window) {
+
     const observer = new IntersectionObserver(entries => {
+
         entries.forEach(entry => {
+
             if (entry.isIntersecting) {
+
                 entry.target.classList.add("visible");
+
                 observer.unobserve(entry.target);
             }
         });
-    }, { threshold: 0.1 });
 
-    sections.forEach(section => {
-        section.classList.add("reveal");
-        observer.observe(section);
-    });
+    }, { threshold: 0.08 });
+
+    document.querySelectorAll(".section .container")
+        .forEach(section => {
+
+            section.classList.add("reveal");
+
+            observer.observe(section);
+        });
 }
 
 
-// ================= PARTICLE BACKGROUND =================
+// ================= 12. CANVAS SETTINGS =================
 
 const starsCanvas = document.getElementById("stars");
 const starsCtx = starsCanvas.getContext("2d");
 
-function resizeStars() {
-    starsCanvas.width = starsCanvas.clientWidth;
-    starsCanvas.height = starsCanvas.clientHeight;
+const orbitCanvas = document.getElementById("skill-orbit");
+const orbitCtx = orbitCanvas.getContext("2d");
+
+function fitCanvas(canvas, context) {
+
+    const width = canvas.clientWidth;
+    const height = canvas.clientHeight;
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+
+    context.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    return { width, height };
 }
 
-resizeStars();
+let starsSize;
+let orbitSize;
 
-window.addEventListener("resize", resizeStars);
+
+// ================= 12.1 PARTICLE BACKGROUND =================
 
 const particles = Array.from({ length: 100 }, () => ({
+
     x: Math.random(),
+
     y: Math.random(),
-    radius: Math.random() * 1.7 + 0.3,
-    phase: Math.random() * 6.28
+
+    radius: Math.random() * 1.5 + 0.3,
+
+    phase: Math.random() * Math.PI * 2
+
 }));
 
-function animateStars(time = 0) {
-    starsCtx.clearRect(
-        0, 0, starsCanvas.width, starsCanvas.height
-    );
+function drawParticles(time = 0) {
+
+    const { width, height } = starsSize;
+
+    starsCtx.clearRect(0, 0, width, height);
 
     particles.forEach(particle => {
-        const opacity =
-            0.2 + Math.sin(time * 0.001 + particle.phase) * 0.15;
+
+        const opacity = 0.2 +
+            Math.sin(time * 0.001 + particle.phase) * 0.15;
 
         starsCtx.beginPath();
 
         starsCtx.arc(
-            particle.x * starsCanvas.width,
-            particle.y * starsCanvas.height,
+            particle.x * width,
+            particle.y * height,
             particle.radius,
             0,
             Math.PI * 2
         );
 
         starsCtx.fillStyle = `rgba(70, 214, 168, ${opacity})`;
+
         starsCtx.fill();
     });
-
-    if (!reducedMotion) {
-        requestAnimationFrame(animateStars);
-    }
 }
 
-animateStars();
 
-
-// ================= 3D SKILLS ORBIT =================
-
-// ================= 04.1 TECH SOLAR SYSTEM =================
-
-const orbitCanvas = document.getElementById("skill-orbit");
-const orbitCtx = orbitCanvas.getContext("2d");
+// ================= 13. TECH SOLAR SYSTEM =================
 
 const planets = [
-    { name: "Django", orbit: 120, size: 12, color: "#36d399", dark: "#064e3b", speed: 0.45, phase: 0 },
-
-    { name: "Flask", orbit: 120, size: 12, color: "#d0d8df", dark: "#374151", speed: 0.45, phase: 2.09 },
-
-    { name: "React", orbit: 120, size: 15, color: "#61dafb", dark: "#123b91", speed: 0.45, phase: 4.19 },
-
-    { name: "JavaScript", orbit: 240, size: 13, color: "#f7df1e", dark: "#92600b", speed: 0.22, phase: 0 },
-
-    { name: "SQL", orbit: 240, size: 16, color: "#e2bb80", dark: "#805331", speed: 0.22, phase: 1.57 },
-
-    { name: "NoSQL", orbit: 240, size: 13, color: "#a78bfa", dark: "#4338ca", speed: 0.22, phase: 3.14 },
-
-    { name: "GenAI", orbit: 240, size: 15, color: "#22d3ee", dark: "#164e63", speed: 0.22, phase: 4.71 }
+    {
+        name: "Django",
+        orbit: 120,
+        size: 12,
+        color: "#36d399",
+        dark: "#064e3b",
+        speed: 0.45,
+        phase: 0
+    },
+    {
+        name: "Flask",
+        orbit: 120,
+        size: 12,
+        color: "#d0d8df",
+        dark: "#374151",
+        speed: 0.45,
+        phase: 2.09
+    },
+    {
+        name: "React",
+        orbit: 120,
+        size: 15,
+        color: "#61dafb",
+        dark: "#123b91",
+        speed: 0.45,
+        phase: 4.19
+    },
+    {
+        name: "JavaScript",
+        orbit: 240,
+        size: 13,
+        color: "#f7df1e",
+        dark: "#92600b",
+        speed: 0.22,
+        phase: 0
+    },
+    {
+        name: "SQL",
+        orbit: 240,
+        size: 16,
+        color: "#e2bb80",
+        dark: "#805331",
+        speed: 0.22,
+        phase: 1.57
+    },
+    {
+        name: "NoSQL",
+        orbit: 240,
+        size: 13,
+        color: "#a78bfa",
+        dark: "#4338ca",
+        speed: 0.22,
+        phase: 3.14
+    },
+    {
+        name: "GenAI",
+        orbit: 240,
+        size: 15,
+        color: "#22d3ee",
+        dark: "#164e63",
+        speed: 0.22,
+        phase: 4.71
+    }
 ];
 
-const spaceStars = Array.from({ length: 130 }, () => ({
+const spaceStars = Array.from({ length: 100 }, () => ({
+
     x: Math.random(),
+
     y: Math.random(),
-    size: Math.random() * 1.4,
-    opacity: Math.random() * 0.7 + 0.2
+
+    radius: Math.random() * 1.2 + 0.2,
+
+    opacity: Math.random() * 0.5 + 0.1
+
 }));
 
 function drawSphere(x, y, radius, light, dark) {
+
     const gradient = orbitCtx.createRadialGradient(
         x - radius * 0.35,
         y - radius * 0.4,
-        1,
-        x, y, radius
+        radius * 0.1,
+        x,
+        y,
+        radius
     );
 
-    gradient.addColorStop(0, light);
-    gradient.addColorStop(0.5, light);
+    gradient.addColorStop(0, "#ffffff");
+    gradient.addColorStop(0.25, light);
     gradient.addColorStop(1, dark);
 
     orbitCtx.save();
+
     orbitCtx.shadowColor = light;
     orbitCtx.shadowBlur = 12;
 
     orbitCtx.beginPath();
+
     orbitCtx.arc(x, y, radius, 0, Math.PI * 2);
+
     orbitCtx.fillStyle = gradient;
+
     orbitCtx.fill();
 
     orbitCtx.restore();
 }
 
-function resizeOrbit() {
-    const dpr = window.devicePixelRatio || 1;
-
-    orbitCanvas.width = orbitCanvas.clientWidth * dpr;
-    orbitCanvas.height = orbitCanvas.clientHeight * dpr;
-
-    drawSolarSystem(0);
-}
-
 function drawSolarSystem(time = 0) {
-    const w = orbitCanvas.width;
-    const h = orbitCanvas.height;
 
-    orbitCtx.setTransform(1, 0, 0, 1, 0, 0);
-    orbitCtx.clearRect(0, 0, w, h);
+    const { width, height } = orbitSize;
 
-    const scale = Math.min(w / 640, h / 400);
+    if (!width || !height) return;
+
+    orbitCtx.clearRect(0, 0, width, height);
+
+    const scale = Math.min(width / 590, height / 360);
+
     const t = reducedMotion ? 0 : time * 0.001;
+
     const tilt = -0.22;
 
-    orbitCtx.translate(w / 2, h / 2);
-    orbitCtx.scale(scale, scale);
-
-    // Stars
+    // Background stars
 
     spaceStars.forEach(star => {
+
         orbitCtx.beginPath();
 
         orbitCtx.arc(
-            (star.x - 0.5) * w / scale,
-            (star.y - 0.5) * h / scale,
-            star.size,
+            star.x * width,
+            star.y * height,
+            star.radius,
             0,
             Math.PI * 2
         );
@@ -468,70 +727,97 @@ function drawSolarSystem(time = 0) {
         orbitCtx.fill();
     });
 
-    // Planet orbits
+    orbitCtx.save();
 
-[120, 240].forEach(radius => {
-    orbitCtx.beginPath();
+    orbitCtx.translate(width / 2, height / 2);
 
-    orbitCtx.ellipse(
-        0, 0,
-        radius,
-        radius * 0.48,
-        tilt,
-        0,
-        Math.PI * 2
-    );
+    orbitCtx.scale(scale, scale);
 
-    orbitCtx.strokeStyle = "rgba(100,180,255,0.12)";
-    orbitCtx.lineWidth = 1;
-    orbitCtx.stroke();
-});
-    // Sun glow
+    // Orbital paths
+
+    [120, 240].forEach(radius => {
+
+        orbitCtx.beginPath();
+
+        orbitCtx.ellipse(
+            0,
+            0,
+            radius,
+            radius * 0.48,
+            tilt,
+            0,
+            Math.PI * 2
+        );
+
+        orbitCtx.strokeStyle = "rgba(70,214,168,0.15)";
+
+        orbitCtx.lineWidth = 1;
+
+        orbitCtx.stroke();
+    });
+
+    // Python sun glow
 
     const glow = orbitCtx.createRadialGradient(
-        0, 0, 15, 0, 0, 75
+        0, 0, 15,
+        0, 0, 75
     );
 
     glow.addColorStop(0, "#ffbb0066");
+
     glow.addColorStop(1, "transparent");
 
     orbitCtx.fillStyle = glow;
+
     orbitCtx.fillRect(-75, -75, 150, 150);
 
-    // Python Sun
+    // Python sun
 
     drawSphere(0, 0, 30, "#ffdf70", "#ff7300");
 
     orbitCtx.fillStyle = "#231500";
+
     orbitCtx.font = "bold 14px Outfit, sans-serif";
+
     orbitCtx.textAlign = "center";
+
     orbitCtx.textBaseline = "middle";
+
     orbitCtx.fillText("Python", 0, 0);
 
-    // Rotating planets
+    // Orbiting planets
 
-    planets.forEach((planet, index) => {
+    planets.forEach(planet => {
 
         const angle = t * planet.speed + planet.phase;
 
         const ox = Math.cos(angle) * planet.orbit;
+
         const oy = Math.sin(angle) * planet.orbit * 0.48;
 
-        const x = ox * Math.cos(tilt) - oy * Math.sin(tilt);
-        const y = ox * Math.sin(tilt) + oy * Math.cos(tilt);
+        const x = ox * Math.cos(tilt) -
+                  oy * Math.sin(tilt);
 
-        // Saturn-style ring
+        const y = ox * Math.sin(tilt) +
+                  oy * Math.cos(tilt);
+
+        // Saturn-style orbit ring
 
         if (planet.name === "SQL") {
+
             orbitCtx.beginPath();
 
             orbitCtx.ellipse(
-                x, y, 27, 9, -0.35,
+                x, y,
+                27, 9,
+                -0.35,
                 0, Math.PI * 2
             );
 
             orbitCtx.strokeStyle = "#ddb98a";
+
             orbitCtx.lineWidth = 3;
+
             orbitCtx.stroke();
         }
 
@@ -542,49 +828,87 @@ function drawSolarSystem(time = 0) {
             planet.dark
         );
 
-        // Moon around React
+        // React moon
 
         if (planet.name === "React") {
+
             const moonX = x + Math.cos(t * 2) * 25;
+
             const moonY = y + Math.sin(t * 2) * 14;
 
             drawSphere(
-                moonX, moonY, 4,
-                "#e2e8f0", "#64748b"
+                moonX,
+                moonY,
+                4,
+                "#e2e8f0",
+                "#64748b"
             );
         }
 
-        // Technology name
+        // Planet names
 
-        orbitCtx.font = "bold 12px Inter, sans-serif";
+        orbitCtx.font =
+            `${Math.max(12, 10 / scale)}px Inter, sans-serif`;
+
         orbitCtx.fillStyle = "#ffffff";
+
         orbitCtx.textAlign = "center";
+
+        orbitCtx.textBaseline = "top";
 
         orbitCtx.fillText(
             planet.name,
             x,
-            y + planet.size + 12
+            y + planet.size + 7
         );
     });
+
+    orbitCtx.restore();
 }
 
-function animateOrbit(time) {
+
+// ================= 14. CANVAS ANIMATION =================
+
+function resizeCanvases() {
+
+    starsSize = fitCanvas(starsCanvas, starsCtx);
+
+    orbitSize = fitCanvas(orbitCanvas, orbitCtx);
+
+    drawParticles();
+
+    drawSolarSystem();
+}
+
+resizeCanvases();
+
+window.addEventListener("resize", resizeCanvases);
+
+if ("ResizeObserver" in window) {
+
+    const resizeObserver = new ResizeObserver(resizeCanvases);
+
+    resizeObserver.observe(starsCanvas.parentElement);
+
+    resizeObserver.observe(orbitCanvas.parentElement);
+}
+
+function animate(time) {
+
+    drawParticles(time);
+
     drawSolarSystem(time);
 
-    if (!reducedMotion) {
-        requestAnimationFrame(animateOrbit);
-    }
+    requestAnimationFrame(animate);
 }
-
-resizeOrbit();
-
-window.addEventListener("resize", resizeOrbit);
 
 if (!reducedMotion) {
-    requestAnimationFrame(animateOrbit);
+
+    requestAnimationFrame(animate);
 }
 
-// ================= FOOTER =================
+
+// ================= 15. FOOTER =================
 
 document.getElementById("copyright").textContent =
     `© ${new Date().getFullYear()} ${profile.name}. All rights reserved.`;

@@ -12,12 +12,12 @@ const profile = {
     email: "sangamshahu123@gmail.com",
 
     skills: {
-        "Programming": ["Python"],
+        "Programming": ["Python","JavaScript"],
         "Frontend": ["HTML", "CSS", "JavaScript", "Bootstrap", "React.js"],
         "Backend": ["Django", "Flask"],
-        "Database": ["SQL", "MySQL", "NoSQL"],
+        "Database": ["SQL", "NoSQL"],
         "Artificial Intelligence": ["GenAI"],
-        "Tools": ["Git", "GitHub", "VS Code"]
+        "Tools": ["Git", "GitHub", "VS Code", "Docker", "Kubernetes"]
     },
 
     projects: [
