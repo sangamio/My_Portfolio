@@ -348,7 +348,7 @@ const codingIcons = {
     "Codeforces": '<img src="https://cdn.simpleicons.org/codeforces/1F8ACB" width="24">',
     "CodeChef": '<img src="https://cdn.simpleicons.org/codechef/D7BFA7" width="24">',
     "HackerEarth": '<img src="https://cdn.simpleicons.org/hackerearth/7295FF" width="24">',
-    "CodeRide": '<img src="https://cdn.simpleicons.org/coderide/2F8D46" width="24">',
+    "CodeRide": '<img src="assets/coderide.png" width="24" height="24">',
 };
 
 profile.profiles.forEach(item => {
