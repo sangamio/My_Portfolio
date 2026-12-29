@@ -342,8 +342,13 @@ const profileLinks = document.getElementById("profile-links");
 
 const codingIcons = {
     "GitHub": '<i class="bi bi-github"></i>',
-    "LeetCode": '<img src="https://cdn.simpleicons.org/leetcode/FFA116" width="24" height="24" alt="">',
-    "HackerRank": '<img src="https://cdn.simpleicons.org/hackerrank/2EC866" width="24" height="24" alt="">'
+    "LeetCode": '<img src="https://cdn.simpleicons.org/leetcode/FFA116" width="24">',
+    "GeeksforGeeks": '<img src="https://cdn.simpleicons.org/geeksforgeeks/2F8D46" width="24">',
+    "HackerRank": '<img src="https://cdn.simpleicons.org/hackerrank/2EC866" width="24">',
+    "Codeforces": '<img src="https://cdn.simpleicons.org/codeforces/1F8ACB" width="24">',
+    "CodeChef": '<img src="https://cdn.simpleicons.org/codechef/D7BFA7" width="24">',
+    "HackerEarth": '<img src="https://cdn.simpleicons.org/hackerearth/7295FF" width="24">',
+    "CodeRide": '<img src="https://cdn.simpleicons.org/coderide/2F8D46" width="24">',
 };
 
 profile.profiles.forEach(item => {

@@ -86,17 +86,36 @@ experience: [
 ],
 
     profiles: [
-        {
-            name: "GitHub",
-            url: "https://github.com/sangamio"
-        },
-        {
-            name: "LeetCode",
-            url: "https://leetcode.com/u/sangam_34/"
-        },
-        {
-            name: "HackerRank",
-            url: "https://www.hackerrank.com/profile/sangam_34"
-        }
-    ]
+    {
+        name: "GitHub",
+        url: "https://github.com/sangamio"
+    },
+    {
+        name: "LeetCode",
+        url: "https://leetcode.com/u/sangam_34/"
+    },
+    {
+        name: "HackerRank",
+        url: "https://www.hackerrank.com/profile/sangam_34"
+    },
+    {
+        name: "GeeksforGeeks",
+        url: "https://www.geeksforgeeks.org/profile/sangamshah213"
+    },
+    {
+        name: "Codeforces",
+        url: "https://codeforces.com/profile/YOUR_USERNAME"
+    },
+    {
+        name: "CodeChef",
+        url: "https://www.codechef.com/users/sangamshah234"
+    },
+    {
+        name: "HackerEarth",
+        url: "https://www.hackerearth.com/@sangam_34"
+    },{
+        name: "CodeRide",
+        url: "https://www.coderide.com/users/sangam"
+    },
+]
 };
