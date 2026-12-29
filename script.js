@@ -341,9 +341,9 @@ profile.education.forEach(education => {
 const profileLinks = document.getElementById("profile-links");
 
 const codingIcons = {
-    "GitHub": "bi bi-github",
-    "LeetCode": "bi bi-code-square",
-    "HackerRank": "bi bi-terminal"
+    "GitHub": '<i class="bi bi-github"></i>',
+    "LeetCode": '<img src="https://cdn.simpleicons.org/leetcode/FFA116" width="24" height="24" alt="">',
+    "HackerRank": '<img src="https://cdn.simpleicons.org/hackerrank/2EC866" width="24" height="24" alt="">'
 };
 
 profile.profiles.forEach(item => {
@@ -359,7 +359,7 @@ profile.profiles.forEach(item => {
            rel="noopener noreferrer">
 
             <span class="section-icon">
-                <i class="${codingIcons[item.name] || "bi bi-code"}"></i>
+                ${codingIcons[item.name] || '<i class="bi bi-code"></i>'}
             </span>
 
             ${escapeHTML(item.name)}
