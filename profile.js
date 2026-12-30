@@ -11,6 +11,7 @@ const profile = {
     linkedin: "https://www.linkedin.com/in/shahusangam/",
     email: "sangamshahu123@gmail.com",
 
+
     skills: {
         "Programming": ["Python","JavaScript"],
         "Frontend": ["HTML", "CSS", "JavaScript", "Bootstrap", "React.js"],
@@ -74,7 +75,7 @@ experience: [
     {
         college: "Sagar Institute of Research & Technology, Bhopal",
         degree: "B.Tech in Computer Science and Engineering (CSE)",
-        year: "Sept 2022 – Jun 2026",
+        year: "Sept 2022 - Jun 2026",
         grade: "7.2 CGPA"
     },
     {
@@ -104,7 +105,7 @@ experience: [
     },
     {
         name: "Codeforces",
-        url: "https://codeforces.com/profile/YOUR_USERNAME"
+        url: "https://codeforces.com/profile/sangam_34"
     },
     {
         name: "CodeChef",
@@ -115,7 +116,7 @@ experience: [
         url: "https://www.hackerearth.com/@sangam_34"
     },{
         name: "CodeRide",
-        url: "https://www.coderide.com/users/sangam"
+        url: "https://classroom.coderide.in/student/profile"
     },
 ]
 };
