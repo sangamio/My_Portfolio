@@ -51,7 +51,7 @@ const profile = {
 
         live: "https://interview-buddy-dj69.vercel.app/",
 
-        image: "assets/InterviewBuddy.png"
+        image: "assets/interviewbuddy.png"
     }
 ],
 
